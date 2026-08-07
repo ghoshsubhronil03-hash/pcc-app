@@ -1,0 +1,18 @@
+node_modules
+# Keep environment variables out of version control
+.env
+
+/src/generated/prisma
+
+# Local SQLite database file (lives at packages/backend/dev.db per DATABASE_URL) — disposable, not shared.
+# Migrations in prisma/migrations/ ARE committed — that's the versioned schema history.
+dev.db
+dev.db-journal
+
+# Prisma auto-installs these AI-assistant reference docs on `prisma init` — generic tooling
+# metadata, not project code. .claude/skills and .windsurf/skills are just symlinks into .agents.
+.agents
+.claude
+.windsurf
+skills-lock.json
+dist
