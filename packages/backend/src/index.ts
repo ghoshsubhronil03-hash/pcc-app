@@ -1,7 +1,6 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import cookieParser from "cookie-parser";
 import authRouter from "./routes/auth.routes.js";
 import studentsRouter from "./routes/students.routes.js";
 import attendanceRouter from "./routes/attendance.routes.js";
@@ -14,23 +13,22 @@ import { errorHandler } from "./middleware/errorHandler.js";
 const app = express();
 
 // CORS_ORIGIN is the deployed frontend's URL in production (Render), and defaults to the
-// Vite dev server locally. credentials: true is required for the browser to send/accept
-// the session cookie on cross-origin requests — without it, the cookie is silently dropped
-// no matter what login returns.
+// Vite dev server locally. No `credentials: true` needed anymore — auth now travels as an
+// Authorization header the frontend attaches itself, not a cookie the browser manages, so
+// there's nothing cookie-related for CORS to allow.
 const corsOrigin = process.env.CORS_ORIGIN ?? "http://localhost:5173";
-app.use(cors({ origin: corsOrigin, credentials: true }));
+app.use(cors({ origin: corsOrigin }));
 app.use(express.json());
-app.use(cookieParser());
 
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok" });
 });
 
-// Public: no session required to check status, set up the password the first time, or log in.
+// Public: no token required to check status, set up the password the first time, or log in.
 app.use("/api/auth", authRouter);
 
-// Everything registered after this line requires a valid session cookie — requireAuth runs
-// first for every one of these routes and short-circuits with 401 if it's missing/invalid.
+// Everything registered after this line requires a valid Authorization header — requireAuth
+// runs first for every one of these routes and short-circuits with 401 if it's missing/invalid.
 app.use(requireAuth);
 
 app.use("/api/students", studentsRouter);
