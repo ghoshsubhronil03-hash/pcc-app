@@ -5,7 +5,7 @@ import { computeFeeStatus } from "../lib/feeStatus.js";
 
 const router = Router();
 
-const CLASS_GRADES = [6, 7, 8, 9, 10];
+const CLASS_GRADES = [5, 6, 7, 8, 9, 10];
 
 function todayAsDate(): Date {
   return new Date(new Date().toISOString().slice(0, 10));

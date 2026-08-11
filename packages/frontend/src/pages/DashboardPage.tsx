@@ -76,7 +76,7 @@ export function DashboardPage() {
 
       <div>
         <h2 className="mb-2 text-sm font-semibold text-slate-700">Students by Class</h2>
-        <div className="grid grid-cols-5 gap-2">
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
           {data.studentsByClass.map((c) => (
             <Link
               key={c.classGrade}

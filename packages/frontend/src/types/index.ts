@@ -90,4 +90,4 @@ export interface DashboardSummary {
   activeQuarter: Quarter | null;
 }
 
-export const CLASS_GRADES = [6, 7, 8, 9, 10] as const;
+export const CLASS_GRADES = [5, 6, 7, 8, 9, 10] as const;
